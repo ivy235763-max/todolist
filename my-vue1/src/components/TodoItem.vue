@@ -1,20 +1,65 @@
 <script setup>
-defineProps({
+import { ref, nextTick } from 'vue'
+
+const props = defineProps({
   todo: {
     type: Object,
     required: true,
   },
 })
+
+const emit = defineEmits(['update'])
+
+const editing = ref(false)
+const editText = ref('')
+const inputRef = ref(null)
+
+const startEdit = () => {
+  editing.value = true
+  editText.value = props.todo.text
+  nextTick(() => {
+    inputRef.value?.focus()
+    inputRef.value?.select()
+  })
+}
+
+const saveEdit = () => {
+  if (!editing.value) return
+  const value = editText.value.trim()
+  editing.value = false
+  if (value && value !== props.todo.text) {
+    emit('update', props.todo.id, value)
+  }
+}
+
+const cancelEdit = () => {
+  editing.value = false
+}
 </script>
 
 <template>
-  <li class="list-item" :class="{ done: todo.done }">
+  <li class="list-item" :class="{ done: todo.done, editing }">
     <span class="checkbox">
       <svg v-if="todo.done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 6 9 17 4 12" />
       </svg>
     </span>
-    <span class="todo-text">{{ todo.text }}</span>
+
+    <template v-if="editing">
+      <input
+        ref="inputRef"
+        class="edit-input"
+        type="text"
+        v-model="editText"
+        @keyup.enter="saveEdit"
+        @keyup.escape="cancelEdit"
+        @blur="saveEdit"
+      />
+    </template>
+    <template v-else>
+      <span class="todo-text" @dblclick="startEdit">{{ todo.text }}</span>
+    </template>
+
     <span class="tag" :class="`tag-${todo.tag}`">{{ todo.tag }}</span>
   </li>
 </template>
@@ -34,6 +79,10 @@ defineProps({
 .list-item:hover {
   transform: translateX(4px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.list-item.editing {
+  box-shadow: 0 0 0 2px rgba(138, 92, 240, 0.4);
 }
 
 .list-item.done .todo-text {
@@ -71,6 +120,16 @@ defineProps({
   color: #333350;
 }
 
+.edit-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  color: #333350;
+  outline: none;
+  padding: 0;
+}
+
 .tag {
   font-size: 12px;
   padding: 3px 10px;
@@ -102,5 +161,10 @@ defineProps({
 .tag-工作 {
   background: #ede9fe;
   color: #8b5cf6;
+}
+
+.tag-待分类 {
+  background: #f3f4f6;
+  color: #6b7280;
 }
 </style>
