@@ -1,7 +1,27 @@
+<script setup>
+import { ref } from 'vue'
+
+const emit = defineEmits(['add'])
+const text = ref('')
+
+const handleAdd = () => {
+  const value = text.value.trim()
+  if (!value) return
+  emit('add', value)
+  text.value = ''
+}
+</script>
+
 <template>
   <div class="input-bar">
     <span class="input-icon">+</span>
-    <input class="input" type="text" placeholder="添加一个新的待办事项..." />
+    <input
+      class="input"
+      type="text"
+      v-model="text"
+      placeholder="添加一个新的待办事项..."
+      @keyup.enter="handleAdd"
+    />
   </div>
 </template>
 
