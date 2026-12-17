@@ -42,6 +42,7 @@ const handleDelete = (id) => {
       <TodoFooter />
     </div>
   </div>
+  <h1>Todo List</h1>
 </template>
 
 <style scoped>
