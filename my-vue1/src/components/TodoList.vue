@@ -7,11 +7,19 @@ defineProps({
     required: true,
   },
 })
+
+const emit = defineEmits(['update', 'delete'])
 </script>
 
 <template>
   <ul class="list">
-    <TodoItem v-for="todo in todos" :key="todo.id" :todo="todo" />
+    <TodoItem
+      v-for="todo in todos"
+      :key="todo.id"
+      :todo="todo"
+      @update="emit('update', $event[0], $event[1])"
+      @delete="emit('delete', $event)"
+    />
   </ul>
 </template>
 
