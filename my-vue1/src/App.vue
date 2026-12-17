@@ -1,28 +1,41 @@
 <script setup>
+import { ref, computed } from 'vue'
 import TodoHeader from './components/TodoHeader.vue'
 import TodoInput from './components/TodoInput.vue'
 import TodoList from './components/TodoList.vue'
 import TodoFooter from './components/TodoFooter.vue'
 
-const todos = [
+let nextId = 7
+const todos = ref([
   { id: 1, text: '学习 Vue 3 基础知识', done: true, tag: '学习' },
   { id: 2, text: '完成 todolist 静态页面', done: true, tag: '项目' },
   { id: 3, text: '整理前端面试题笔记', done: false, tag: '学习' },
   { id: 4, text: '每日阅读技术文档 30 分钟', done: false, tag: '习惯' },
   { id: 5, text: '周末和朋友聚餐', done: false, tag: '生活' },
   { id: 6, text: '提交周报', done: false, tag: '工作' },
-]
+])
 
-const pendingCount = todos.filter(t => !t.done).length
-const doneCount = todos.filter(t => t.done).length
+const pendingCount = computed(() => todos.value.filter(t => !t.done).length)
+const doneCount = computed(() => todos.value.filter(t => t.done).length)
+
+const handleAdd = (text) => {
+  todos.value.push({ id: nextId++, text, done: false, tag: '待分类' })
+}
+
+const handleUpdate = (id, text) => {
+  const todo = todos.value.find(t => t.id === id)
+  if (todo) {
+    todo.text = text
+  }
+}
 </script>
 
 <template>
   <div class="page">
     <div class="container">
       <TodoHeader :pending="pendingCount" :done="doneCount" />
-      <TodoInput />
-      <TodoList :todos="todos" />
+      <TodoInput @add="handleAdd" />
+      <TodoList :todos="todos" @update="handleUpdate" />
       <TodoFooter />
     </div>
   </div>
