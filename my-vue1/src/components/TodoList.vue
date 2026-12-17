@@ -8,7 +8,7 @@ defineProps({
   },
 })
 
-const emit = defineEmits(['update'])
+const emit = defineEmits(['update', 'delete'])
 </script>
 
 <template>
@@ -17,7 +17,8 @@ const emit = defineEmits(['update'])
       v-for="todo in todos"
       :key="todo.id"
       :todo="todo"
-      @update="emit('update', $event[0], $event[1])"
+      @update="(...args) => emit('update', ...args)"
+      @delete="(id) => emit('delete', id)"
     />
   </ul>
 </template>

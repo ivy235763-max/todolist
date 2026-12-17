@@ -21,6 +21,16 @@ const doneCount = computed(() => todos.value.filter(t => t.done).length)
 const handleAdd = (text) => {
   todos.value.push({ id: nextId++, text, done: false, tag: '待分类' })
 }
+
+const handleUpdate = (id, text) => {
+  const todo = todos.value.find(t => t.id === id)
+  if (todo) todo.text = text
+}
+
+const handleDelete = (id) => {
+  const index = todos.value.findIndex(t => t.id === id)
+  if (index !== -1) todos.value.splice(index, 1)
+}
 </script>
 
 <template>
@@ -28,7 +38,7 @@ const handleAdd = (text) => {
     <div class="container">
       <TodoHeader :pending="pendingCount" :done="doneCount" />
       <TodoInput @add="handleAdd" />
-      <TodoList :todos="todos" />
+      <TodoList :todos="todos" @update="handleUpdate" @delete="handleDelete" />
       <TodoFooter />
     </div>
   </div>

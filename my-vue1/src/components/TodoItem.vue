@@ -8,7 +8,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['update'])
+const emit = defineEmits(['update', 'delete'])
 
 const editing = ref(false)
 const editText = ref('')
@@ -34,6 +34,10 @@ const saveEdit = () => {
 
 const cancelEdit = () => {
   editing.value = false
+}
+
+const handleDelete = () => {
+  emit('delete', props.todo.id)
 }
 </script>
 
@@ -136,16 +140,6 @@ const cancelEdit = () => {
   padding: 0;
 }
 
-.edit-input {
-  flex: 1;
-  border: none;
-  background: transparent;
-  font-size: 15px;
-  color: #333350;
-  outline: none;
-  padding: 0;
-}
-
 .tag {
   font-size: 12px;
   padding: 3px 10px;
@@ -190,10 +184,5 @@ const cancelEdit = () => {
 .delete-btn svg {
   width: 14px;
   height: 14px;
-}
-
-.tag-待分类 {
-  background: #f3f4f6;
-  color: #6b7280;
 }
 </style>
